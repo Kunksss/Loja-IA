@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PrimePC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- CONTAINER GERAL DE TODAS AS "TELAS" -->
+  <div class="app">
+
+    <!-- TELA INICIAL / SPLASH -->
+    <!-- Mostra logo, nome e botão "vamos lá" que leva para Login -->
+    <section id="screen-start" class="screen active">
+      <div class="center">
+        <div class="logo-circle">
+          <!-- Ícone simples simulando um chip -->
+          <div class="chip"></div>
+        </div>
+        <h1 class="app-name">PrimePC</h1>
+        <p class="subtitle">
+          Melhor marketplace online de informática do mundo
+        </p>
+
+        <button class="btn primary" id="btn-go-login">
+          vamos lá
+        </button>
+
+        <button class="btn text" id="btn-go-login-bottom">
+          Eu já tenho uma conta
+        </button>
+      </div>
+    </section>
+
+    <!-- TELA DE LOGIN -->
+    <!-- Inputs de email e senha. Botão "Entrar" leva para a Home -->
+    <section id="screen-login" class="screen">
+      <div class="center login">
+        <h2>Login</h2>
+        <p class="subtitle">Que bom te ver de volta!</p>
+
+        <form id="login-form">
+          <label class="input-label">
+            Email
+            <input type="email" placeholder="seuemail@exemplo.com" required>
+          </label>
+
+          <label class="input-label">
+            Senha
+            <input type="password" placeholder="••••••••" required>
+          </label>
+
+          <button type="submit" class="btn primary">
+            Entrar
+          </button>
+
+          <button type="button" class="btn text" id="btn-back-start">
+            Voltar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TELA HOME / LISTA DE PRODUTOS -->
+    <!-- Mostra saudação, categorias e cards de produtos -->
+    <section id="screen-home" class="screen">
+      <header class="topbar">
+        <h2>Loja</h2>
+        <!-- "Campo" de pesquisa só visual -->
+        <div class="search-box">
+          <input type="text" placeholder="Pesquisar">
+        </div>
+      </header>
+
+      <!-- CATEGORIAS EM FORMATO DE CHIPS -->
+      <div class="categories">
+        <button class="chip-category active">Processador</button>
+        <button class="chip-category">GPU</button>
+        <button class="chip-category">Placas-mãe</button>
+        <button class="chip-category">RAM</button>
+        <button class="chip-category">Gabinete</button>
+        <button class="chip-category">Monitor</button>
+        <button class="chip-category">Periféricos</button>
+      </div>
+
+      <!-- LISTA DE PRODUTOS DA HOME -->
+      <!-- Cada card tem um data-id para sabermos qual produto abrir -->
+      <div class="products-grid">
+        <article class="product-card" data-id="1">
+          <img src="https://via.placeholder.com/400x300?text=Gabinete+Gamer" alt="Gabinete gamer preto">
+          <h3>Gabinete Gamer Cosmos</h3>
+          <p class="price">R$ 149,99</p>
+        </article>
+
+        <article class="product-card" data-id="2">
+          <img src="https://via.placeholder.com/400x300?text=Ryzen+7+5700X" alt="Processador AMD Ryzen 7 5700X">
+          <h3>Processador AMD Ryzen 7 5700X</h3>
+          <p class="price">R$ 1.249,99</p>
+        </article>
+
+        <article class="product-card" data-id="3">
+          <img src="https://via.placeholder.com/400x300?text=RTX+4070" alt="Placa de vídeo RTX 4070">
+          <h3>Placa de vídeo RTX 4070</h3>
+          <p class="price">R$ 3.999,99</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TELA DE DETALHE DO PRODUTO -->
+    <!-- Preenchida via JavaScript quando o usuário clica em um card -->
+    <section id="screen-product" class="screen">
+      <header class="topbar">
+        <button class="btn-back" id="btn-back-home">&larr;</button>
+        <h2 id="detail-title-top">Detalhe do produto</h2>
+      </header>
+
+      <div class="product-detail">
+        <!-- Imagem do produto -->
+        <img id="detail-image" src="" alt="">
+
+        <!-- Nome e preço -->
+        <h3 id="detail-title"></h3>
+        <p id="detail-price" class="price"></p>
+
+        <!-- Descrição de exemplo -->
+        <p id="detail-description">
+          Descrição do produto de exemplo. Você pode substituir por um texto real vindo do backend.
+        </p>
+
+        <!-- Ações principais -->
+        <div class="detail-actions">
+          <button class="btn outline" id="btn-add-cart">
+            Carrinho
+          </button>
+          <button class="btn primary" id="btn-buy">
+            Comprar
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LÓGICA BÁSICA DE NAVEGAÇÃO E DADOS FAKE -->
+  <script src="script.js"></script>
+</body>
+</html>
